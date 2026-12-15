@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Preview — PixelVault</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="preview-bar">
+    <div>
+      <a href="index.html" style="color:#93c5fd;text-decoration:none;">← Back</a>
+      <strong id="tpl-title" style="margin-left:12px;">Loading...</strong>
+    </div>
+    <a id="tpl-download" class="btn btn-primary" style="flex:0 0 auto;padding:8px 16px;" href="#">Download ZIP</a>
+  </div>
+
+  <iframe id="tpl-frame" class="preview-frame" src="about:blank"></iframe>
+
+  <script>
+    (async () => {
+      const id = new URLSearchParams(location.search).get("id");
+      const res = await fetch("data/templates.json");
+      const list = await res.json();
+      const tpl = list.find(x => x.id === id) || list[0];
+
+      document.getElementById("tpl-title").textContent = tpl.title;
+      document.getElementById("tpl-download").href = `download.html?zip=${encodeURIComponent(tpl.zip)}`;
+      document.getElementById("tpl-frame").src = `templates/${tpl.id}/index.html`;
+    })();
+  </script>
+</body>
+</html>
