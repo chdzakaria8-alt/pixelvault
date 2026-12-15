@@ -60,7 +60,69 @@
       color: #94a3b8;
       cursor: not-allowed;
     }
+    .status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      min-height: 1.2em;
+    }
   </style>
 </head>
 <body>
-  <div class
+  <div class="box">
+    <a class="back" href="index.html">← Back to PixelVault</a>
+    <h1 id="title">Download Template</h1>
+    <p class="sub" id="readyText">Ready</p>
+
+    <!-- Adsterra Native Banner (Placement 32881907) -->
+    <div class="ad-box" id="downloadAd">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/eceabc3eb20fc612835926db2dfbd47c"></script>
+      <div id="container-eceabc3eb20fc612835926db2dfbd47c"></div>
+    </div>
+
+    <button class="dl-btn" id="dlBtn" disabled type="button">Wait 2s...</button>
+    <p class="status" id="dlStatus"></p>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const name = params.get("name") || "Template";
+    const id = params.get("id") || "template";
+    document.getElementById("title").textContent = "Download " + name;
+    document.getElementById("readyText").textContent = "Ready: " + name;
+
+    const btn = document.getElementById("dlBtn");
+    const status = document.getElementById("dlStatus");
+    let left = 2;
+    const timer = setInterval(() => {
+      left -= 1;
+      if (left > 0) {
+        btn.textContent = `Wait ${left}s...`;
+      } else {
+        clearInterval(timer);
+        btn.disabled = false;
+        btn.textContent = "Download Now";
+      }
+    }, 1000);
+
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const content = `<!doctype html><html><head><meta charset="utf-8"><title>${name}</title></head><body><h1>${name}</h1></body></html>`;
+      const blob = new Blob([content], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${id}.html`;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      status.textContent = `Started download: ${id}.html`;
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+  </script>
+
+  <!-- Adsterra Social Bar (Placement 32881908) -->
+  <script data-cfasync="false" src="https://bauval.org/14/a3a16a52a23fb6eaf7787168b692e4e4"></script>
+</body>
+</html>
