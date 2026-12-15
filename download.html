@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Preparing Download — PixelVault</title>
+</head>
+<body>
+  <main style="max-width:640px;margin:40px auto;font-family:sans-serif;text-align:center;">
+    <h1>Preparing your template…</h1>
+    <p id="status">Download starts in <strong id="timer">7</strong>s</p>
+
+    <!-- إعلان Native واحد ثابت هنا فقط بدون Popunder -->
+    <div id="ad-slot" style="margin:24px 0;min-height:120px;border:1px dashed #ccc;padding:16px;">
+      Ad Slot (Native)
+    </div>
+
+    <a id="dl-btn" href="#" download style="display:none;padding:12px 20px;background:#111;color:#fff;text-decoration:none;border-radius:8px;">
+      Download ZIP now
+    </a>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const zip = params.get("zip") || "zips/landing-pro.zip";
+    let left = 7;
+    const timerEl = document.getElementById("timer");
+    const btn = document.getElementById("dl-btn");
+    const status = document.getElementById("status");
+
+    btn.href = zip;
+    const iv = setInterval(() => {
+      left -= 1;
+      timerEl.textContent = Math.max(left, 0);
+      if (left <= 0) {
+        clearInterval(iv);
+        status.textContent = "Ready:";
+        btn.style.display = "inline-block";
+        location.href = zip;
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
