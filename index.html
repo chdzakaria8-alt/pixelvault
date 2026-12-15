@@ -1,28 +1,225 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PixelVault — Free Web Templates</title>
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelVault — Templates</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Welcome Intro Screen */
+    .welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #060913;
+      overflow: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .welcome-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .welcome-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+    .welcome-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 20%, rgba(37, 99, 235, 0.35), rgba(6, 9, 19, 0.92) 70%);
+      pointer-events: none;
+    }
+    .welcome-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      padding: 30px 22px;
+      backdrop-filter: blur(12px);
+      animation: welcomePop 0.55s ease both;
+    }
+    @keyframes welcomePop {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .welcome-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .welcome-card h1 { font-size: 2rem; margin-bottom: 8px; }
+    .welcome-card p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.55; margin-bottom: 22px; }
+    .welcome-actions { display: flex; gap: 10px; flex-direction: column; }
+    .btn-enter {
+      border: 0;
+      cursor: pointer;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .btn-skip {
+      border: 1px solid #334155;
+      background: transparent;
+      color: #cbd5e1;
+      cursor: pointer;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Main Site */
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 22px;
+    }
+    .brand { font-size: 1.35rem; font-weight: 800; }
+    .replay-btn {
+      border: 1px solid #334155; background: #0f172a; color: #e2e8f0;
+      padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #111827; border: 1px solid #1f2937; border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .cat {
+      align-self: flex-start; background: #172554; color: #93c5fd;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+    .card h2 { font-size: 1.15rem; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+    .actions a {
+      text-align: center; text-decoration: none; padding: 10px 12px;
+      border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+    }
+    .demo { background: #0f172a; color: #f8fafc; border: 1px solid #334155; }
+    .dl { background: #2563eb; color: #fff; }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap">
-      <h1>PixelVault</h1>
-      <p>10 free starter templates. Live preview, then a 7s download step.</p>
+  <!-- Welcome Intro -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <video
+      class="welcome-video"
+      id="welcomeVideo"
+      autoplay
+      muted
+      playsinline
+      loop
+      src="assets/welcome.mp4"
+    ></video>
+    <div class="welcome-glow"></div>
+    <div class="welcome-card">
+      <div class="welcome-badge">PixelVault</div>
+      <h1>Welcome</h1>
+      <p>10 ready-to-preview web templates. Open live demos or download clean HTML files.</p>
+      <div class="welcome-actions">
+        <button class="btn-enter" id="enterBtn" type="button">Enter PixelVault</button>
+        <button class="btn-skip" id="skipBtn" type="button">Skip Intro</button>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main class="wrap">
-    <section id="grid" class="grid"></section>
+  <!-- Main Content -->
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">PixelVault</div>
+      <button class="replay-btn" id="replayIntro" type="button">Welcome Intro</button>
+    </header>
+    <main class="grid" id="templatesGrid"></main>
+  </div>
 
-    <!-- Native Banner واحد ثابت في الأسفل -->
-    <section id="native-ad" class="ad-box">
-      Sponsored / Native Ad Slot (Adsterra)
-    </section>
-  </main>
+  <script>
+    const templates = [
+      { id: "landing-pro", name: "Landing Pro", cat: "Landing Page" },
+      { id: "bio-stack", name: "Bio Stack", cat: "Bio Links" },
+      { id: "dev-folio", name: "Dev Folio", cat: "Portfolio" },
+      { id: "mini-shop", name: "Mini Shop", cat: "Mini Store" },
+      { id: "app-launch", name: "App Launch", cat: "App Showcase" },
+      { id: "studio-grid", name: "Studio Grid", cat: "Agency" },
+      { id: "cafe-card", name: "Cafe Card", cat: "Cafe / Restaurant" },
+      { id: "soon-drop", name: "Soon Drop", cat: "Event / Launch" },
+      { id: "clean-blog", name: "Clean Blog", cat: "Blog" },
+      { id: "price-tier", name: "Price Tier", cat: "SaaS / Pricing" }
+    ];
 
-  <script src="assets/js/app.js"></script>
+    const grid = document.getElementById("templatesGrid");
+    grid.innerHTML = templates.map((t) => `
+      <article class="card">
+        <span class="cat">${t.cat}</span>
+        <h2>${t.name}</h2>
+        <div class="actions">
+          <a class="demo" href="preview.html?id=${encodeURIComponent(t.id)}&name=${encodeURIComponent(t.name)}">Live Demo</a>
+          <a class="dl" href="download.html?id=${encodeURIComponent(t.id)}&name=${encodeURIComponent(t.name)}">Download</a>
+        </div>
+      </article>
+    `).join("");
+
+    const ws = document.getElementById("welcomeScreen");
+    const vid = document.getElementById("welcomeVideo");
+    const enterBtn = document.getElementById("enterBtn");
+    const skipBtn = document.getElementById("skipBtn");
+    const replayBtn = document.getElementById("replayIntro");
+
+    function hideWelcome() {
+      ws.classList.add("hide");
+      sessionStorage.setItem("pv_welcome_seen", "1");
+    }
+
+    function showWelcome() {
+      ws.classList.remove("hide");
+      if (vid) vid.play().catch(() => {});
+    }
+
+    if (vid) {
+      vid.addEventListener("error", () => {
+        vid.style.display = "none";
+      });
+    }
+
+    if (sessionStorage.getItem("pv_welcome_seen")) {
+      ws.classList.add("hide");
+    }
+
+    enterBtn.addEventListener("click", hideWelcome);
+    skipBtn.addEventListener("click", hideWelcome);
+    replayBtn.addEventListener("click", showWelcome);
+  </script>
 </body>
 </html>
