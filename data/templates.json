@@ -1,0 +1,12 @@
+[
+  { "id": "landing-pro", "title": "Landing Pro", "category": "Landing Page", "zip": "zips/landing-pro.zip" },
+  { "id": "bio-stack", "title": "Bio Stack", "category": "Bio Links", "zip": "zips/bio-stack.zip" },
+  { "id": "dev-folio", "title": "Dev Folio", "category": "Portfolio", "zip": "zips/dev-folio.zip" },
+  { "id": "mini-shop", "title": "Mini Shop", "category": "Mini Store", "zip": "zips/mini-shop.zip" },
+  { "id": "app-launch", "title": "App Launch", "category": "App Showcase", "zip": "zips/app-launch.zip" },
+  { "id": "studio-grid", "title": "Studio Grid", "category": "Agency", "zip": "zips/studio-grid.zip" },
+  { "id": "cafe-card", "title": "Cafe Card", "category": "Cafe / Restaurant", "zip": "zips/cafe-card.zip" },
+  { "id": "soon-drop", "title": "Soon Drop", "category": "Event / Launch", "zip": "zips/soon-drop.zip" },
+  { "id": "clean-blog", "title": "Clean Blog", "category": "Blog", "zip": "zips/clean-blog.zip" },
+  { "id": "price-tier", "title": "Price Tier", "category": "SaaS / Pricing", "zip": "zips/price-tier.zip" }
+]
