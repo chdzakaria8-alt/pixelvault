@@ -7,10 +7,10 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
       background: #0b1120;
       color: #f8fafc;
-      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -18,113 +18,97 @@
     }
     .box {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       background: #111827;
       border: 1px solid #1f2937;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 24px;
       text-align: center;
     }
-    .top-link {
+    .back {
       display: inline-block;
-      color: #94a3b8;
+      color: #93c5fd;
       text-decoration: none;
       font-size: 0.9rem;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    h1 { font-size: 1.4rem; margin-bottom: 6px; }
-    .ready { color: #94a3b8; margin-bottom: 18px; }
-    .ready strong { color: #f8fafc; }
-    .ad-slot {
-      border: 1px dashed #334155;
-      border-radius: 12px;
-      padding: 28px 14px;
-      color: #94a3b8;
-      margin-bottom: 20px;
+    h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    .sub { color: #94a3b8; margin-bottom: 18px; }
+    .ad-box {
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 90px;
+      margin-bottom: 16px;
       background: #0f172a;
+      overflow: hidden;
     }
-    .btn {
+    .dl-btn {
       width: 100%;
-      padding: 13px 18px;
       border: 0;
       border-radius: 12px;
+      padding: 13px 16px;
       font-size: 1rem;
       font-weight: 700;
-      cursor: pointer;
       background: #2563eb;
       color: #fff;
+      cursor: pointer;
     }
-    .btn:disabled {
+    .dl-btn:disabled {
       background: #1e293b;
       color: #94a3b8;
       cursor: not-allowed;
-    }
-    .status {
-      margin-top: 12px;
-      font-size: 0.9rem;
-      color: #94a3b8;
-      min-height: 20px;
     }
   </style>
 </head>
 <body>
   <div class="box">
-    <a class="top-link" href="index.html">← Back to PixelVault</a>
-    <h1 id="heading">Preparing template...</h1>
-    <p class="ready">Ready: <strong id="tplName">Loading</strong></p>
+    <a class="back" href="index.html">← Back to PixelVault</a>
+    <h1 id="title">Download Template</h1>
+    <p class="sub" id="readyText">Ready</p>
 
-    <div class="ad-slot">Ad Slot (Native)</div>
+    <!-- Adsterra Native Banner (Placement 32881907) -->
+    <div class="ad-box" id="downloadAd">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/eceabc3eb20fc612835926db2dfbd47c"></script>
+      <div id="container-eceabc3eb20fc612835926db2dfbd47c"></div>
+    </div>
 
-    <button id="dlBtn" class="btn" disabled>Wait 7s...</button>
-    <p id="status" class="status"></p>
+    <button class="dl-btn" id="dlBtn" disabled type="button">Wait 2s...</button>
   </div>
 
   <script>
     const params = new URLSearchParams(location.search);
-    const id = (params.get("id") || params.get("template") || "landing-pro").toLowerCase();
-    const name = params.get("name") || "Landing Pro";
-
-    document.title = `Download ${name} — PixelVault`;
-    document.getElementById("heading").textContent = `Download ${name}`;
-    document.getElementById("tplName").textContent = name;
+    const name = params.get("name") || "Template";
+    document.getElementById("title").textContent = "Download " + name;
+    document.getElementById("readyText").textContent = "Ready: " + name;
 
     const btn = document.getElementById("dlBtn");
-    const status = document.getElementById("status");
-    let seconds = 7;
-
+    let left = 2;
     const timer = setInterval(() => {
-      seconds -= 1;
-      if (seconds > 0) {
-        btn.textContent = `Wait ${seconds}s...`;
+      left -= 1;
+      if (left > 0) {
+        btn.textContent = `Wait ${left}s...`;
       } else {
         clearInterval(timer);
         btn.disabled = false;
-        btn.textContent = "Download template now";
+        btn.textContent = "Download Now";
       }
     }, 1000);
 
-    btn.addEventListener("click", async () => {
-      status.textContent = "Fetching template file...";
-      try {
-        const res = await fetch(`templates/${id}/index.html`, { cache: "no-store" });
-        if (!res.ok) throw new Error("NOT_FOUND");
-        const html = await res.text();
-        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${id}-index.html`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-
-        status.textContent = `Downloaded ${id}-index.html successfully.`;
-      } catch (e) {
-        status.textContent = "This template file is not uploaded yet. Try Landing Pro.";
-      }
+    btn.addEventListener("click", () => {
+      const id = params.get("id") || "template";
+      const content = `<!doctype html><html><head><meta charset="utf-8"><title>${name}</title></head><body><h1>${name}</h1></body></html>`;
+      const blob = new Blob([content], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${id}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
     });
   </script>
+
+  <!-- Adsterra Social Bar (Placement 32881908) -->
+  <script data-cfasync="false" src="https://bauval.org/14/a3a16a52a23fb6eaf7787168b692e4e4"></script>
 </body>
 </html>
