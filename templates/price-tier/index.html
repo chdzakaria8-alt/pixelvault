@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Price Tier — PixelVault</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0b1120; color: #f8fafc; padding: 30px 18px; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .head { text-align: center; margin-bottom: 24px; }
+    .tag { display: inline-block; background: #172554; color: #93c5fd; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; margin-bottom: 10px; }
+    h1 { font-size: 2rem; margin-bottom: 6px; }
+    .head p { color: #94a3b8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .plan { background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; }
+    .plan.pro { border-color: #2563eb; }
+    .plan h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .price { font-size: 2rem; font-weight: 800; margin-bottom: 14px; color: #38bdf8; }
+    .price span { font-size: 0.9rem; color: #94a3b8; font-weight: 500; }
+    ul { list-style: none; color: #cbd5e1; margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
+    .btn { margin-top: auto; display: block; text-align: center; text-decoration: none; background: #2563eb; color: #fff; padding: 11px; border-radius: 10px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">SaaS / Pricing</span>
+      <h1>Simple Pricing</h1>
+      <p>Start free and upgrade only when your project grows.</p>
+    </div>
+    <div class="grid">
+      <div class="plan">
+        <h3>Starter</h3>
+        <div class="price">$0 <span>/ mo</span></div>
+        <ul><li>1 Project</li><li>Basic Templates</li><li>Community Support</li></ul>
+        <a class="btn" href="#select">Choose Starter</a>
+      </div>
+      <div class="plan pro">
+        <h3>Pro</h3>
+        <div class="price">$19 <span>/ mo</span></div>
+        <ul><li>Unlimited Projects</li><li>All Vault Templates</li><li>Priority Updates</li></ul>
+        <a class="btn" href="#select">Choose Pro</a>
+      </div>
+      <div class="plan">
+        <h3>Team</h3>
+        <div class="price">$49 <span>/ mo</span></div>
+        <ul><li>Shared Workspace</li><li>Custom Exports</li><li>Dedicated Help</li></ul>
+        <a class="btn" href="#select">Choose Team</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
