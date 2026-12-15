@@ -12,7 +12,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 12px 16px; background: #0f172a; border-bottom: 1px solid #1e293b;
     }
-    .topbar a, .topbar button {
+    .topbar a {
       text-decoration: none; border: 0; cursor: pointer; font-weight: 600; font-size: 0.92rem;
       border-radius: 10px; padding: 8px 14px; white-space: nowrap;
     }
@@ -31,9 +31,15 @@
   <iframe id="frame" src="templates/landing-pro/index.html" title="Template Preview"></iframe>
 
   <script>
+    const names = {
+      "landing-pro": "Landing Pro",
+      "bio-stack": "Bio Stack"
+    };
+
     const params = new URLSearchParams(location.search);
-    const id = params.get("id") || params.get("template") || "landing-pro";
-    const name = params.get("name") || "Landing Pro";
+    const id = (params.get("id") || params.get("template") || "landing-pro").toLowerCase();
+    const name = params.get("name") || names[id] || id;
+
     document.title = name + " — PixelVault";
     document.getElementById("tplTitle").textContent = name;
     document.getElementById("frame").src = `templates/${id}/index.html`;
