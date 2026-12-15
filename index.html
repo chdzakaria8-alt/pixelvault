@@ -135,6 +135,7 @@
     .ad-slot {
       margin: 18px 0;
       padding: 12px;
+      min-height: 90px;
       border-radius: 14px;
       background: #0f172a;
       border: 1px solid #1f2937;
@@ -215,9 +216,20 @@
     const skipBtn = document.getElementById("skipBtn");
     const replayBtn = document.getElementById("replayIntro");
 
+    let socialBarLoaded = false;
+    function loadSocialBarOnce() {
+      if (socialBarLoaded) return;
+      socialBarLoaded = true;
+      const s = document.createElement("script");
+      s.src = "https://bauval.org/14/a3a16a52a23fb6eaf7787168b692e4e4";
+      s.setAttribute("data-cfasync", "false");
+      document.body.appendChild(s);
+    }
+
     function hideWelcome() {
       ws.classList.add("hide");
       sessionStorage.setItem("pv_welcome_seen", "1");
+      loadSocialBarOnce();
     }
 
     function showWelcome() {
@@ -233,14 +245,12 @@
 
     if (sessionStorage.getItem("pv_welcome_seen")) {
       ws.classList.add("hide");
+      loadSocialBarOnce();
     }
 
     enterBtn.addEventListener("click", hideWelcome);
     skipBtn.addEventListener("click", hideWelcome);
     replayBtn.addEventListener("click", showWelcome);
   </script>
-
-  <!-- Adsterra Social Bar (Placement 32881908) -->
-  <script data-cfasync="false" src="https://bauval.org/14/a3a16a52a23fb6eaf7787168b692e4e4"></script>
 </body>
 </html>
