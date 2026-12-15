@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Grid — PixelVault</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0b1120; color: #f8fafc; padding: 30px 18px; }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .top { margin-bottom: 24px; }
+    .tag { display: inline-block; background: #172554; color: #93c5fd; padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; margin-bottom: 10px; }
+    h1 { font-size: 1.9rem; margin-bottom: 6px; }
+    p { color: #94a3b8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 22px; }
+    .tile { background: #111827; border: 1px solid #1f2937; border-radius: 16px; overflow: hidden; }
+    .art { height: 130px; background: linear-gradient(135deg, #2563eb, #0f172a); }
+    .tile-body { padding: 16px; }
+    .tile h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .tile span { color: #94a3b8; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <span class="tag">Agency</span>
+      <h1>Studio Grid</h1>
+      <p>Selected brand systems, UI kits, and launch pages.</p>
+    </div>
+    <div class="grid">
+      <div class="tile"><div class="art"></div><div class="tile-body"><h3>Brand System 01</h3><span>Identity & Guidelines</span></div></div>
+      <div class="tile"><div class="art"></div><div class="tile-body"><h3>Mobile Kit 02</h3><span>iOS & Android Screens</span></div></div>
+      <div class="tile"><div class="art"></div><div class="tile-body"><h3>Launch Site 03</h3><span>Web & Conversion UI</span></div></div>
+    </div>
+  </div>
+</body>
+</html>
